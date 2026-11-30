@@ -70,7 +70,10 @@ function seed(){
 }
 
 function normState(s){
-  if(!s||!s.teachers||!s.classes)return seed();
+  if(!s||!Array.isArray(s.teachers)||!Array.isArray(s.classes)||!s.teachers.length)return seed();
+  if(!Array.isArray(s.staff)||!s.staff.some(x=>x.u==='giaovu')||!s.staff.some(x=>x.u==='hieutruong')){
+    s.staff=[{id:'HT',u:'hieutruong',p:'123',name:'Hiệu trưởng',role:'P'},{id:'GVU',u:'giaovu',p:'123',name:'Giáo vụ',role:'A'}];
+  }
   s.chg=s.chg||[];s.ban=s.ban||[];s.over=s.over||{};s.ver=s.ver||[];s.draft=s.draft||{};s.official=s.official||{};
   s.teachers.forEach(t=>{
     t.wish=t.wish||{};t.pref=t.pref||[];
@@ -93,11 +96,9 @@ function say(m,t){const e=$('#fx');e.innerHTML=`<div class="fx" style="backgroun
 const vis=s=>SUB.filter(x=>s.includes(x.id)&&x.id!=='CC'&&x.id!=='SHL'),chips=s=>vis(s).map(x=>`<span class="chip">${x.s}</span>`).join(''),act=f=>{ACT.push(f);return ACT.length-1};
 const sug=l=>{const m=l.filter(s=>!S.ban.includes(s.t));return m.length?m.map(s=>`<div class="sg">💡 ${esc(s.t)} ${s.f?`<button class="sm pr" onclick="ACT[${act(()=>s.nv?s.f():applyChg(s.t,s.f))}]()">${s.nv?'Mở':'Áp dụng'}</button>`:''}</div>`).join(''):'<div class="sg">💡 Không còn gợi ý nào khác: hãy chỉnh tay ở mục Thời khóa biểu hoặc cấp thêm giáo viên.</div>'};
 
-// Chỉ sử dụng nguyện vọng ĐÃ ĐƯỢC GIÁO VỤ DUYỆT cho AI
 const effWish=t=>t&&t.wishStatus==='APPROVED'?(t.approvedWish||t.wish):{};
 const effPref=t=>t&&t.wishStatus==='APPROVED'?(t.approvedPref||t.pref):[];
 
-// ---- Phân công: mỗi giáo viên tối đa MAXL tiết/tuần; môn GVCN chỉ giao cho GVCN của lớp ----
 function assign(){const load={};S.teachers.forEach(t=>load[t.id]=0);const out=[];
 S.classes.forEach(c=>SUB.forEach(s=>{const n=s.per[c.g-1];if(!n)return;
 const h=S.teachers.find(x=>x.cls===c.id),ov=T(S.over[c.id+'_'+s.id]),cand=S.teachers.filter(t=>t.subjects.includes(s.id)&&t.grades.includes(c.g)&&(!s.hr||!t.cls||t===h));let t=null;
@@ -116,7 +117,6 @@ function stat(sc){let req=0,placed=0;S.classes.forEach(c=>SUB.forEach(s=>req+=s.
 function cgaps(sc){let g=0;S.classes.forEach(c=>{for(let d=0;d<5;d++){let m=-1,n=0;for(let p=0;p<P;p++)if(sc[c.id+'_'+d+'_'+p]){m=p;n++}if(n)g+=m+1-n}});return g}
 function tgaps(sc){let g=0;S.teachers.forEach(t=>{for(let d=0;d<5;d++)[[0,3],[4,6]].forEach(([a,b])=>{let f=-1,l=-1,n=0;for(let p=a;p<=b;p++)if(S.classes.some(c=>sc[c.id+'_'+d+'_'+p]?.t===t.id)){if(f<0)f=p;l=p;n++}if(n>1)g+=l-f+1-n})});return g}
 
-// ---- Xếp lịch AI ----
 function build(){const A=assign(),un=[],tk={},nT=S.teachers.length,ti={},tw=[];S.teachers.forEach((t,i)=>{ti[t.id]=i;tw[i]=effWish(t)});
 A.forEach(a=>{if(!CM(a.c))return;if(!a.t){un.push(a);return}const l=tk[a.c]=tk[a.c]||[];for(let i=0;i<a.n;i++)l.push({s:a.s,t:a.t,q:ti[a.t]})});
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -156,7 +156,6 @@ function runNow(){
   say(cf?`AI đã xếp xong, còn ${cf} xung đột. Xem gợi ý bên dưới.`:b.un.length?'AI đã xếp phần có giáo viên. Hãy xử lý mục "Thiếu giáo viên".':'AI đã xếp đủ tất cả các tiết theo nguyện vọng đã duyệt, không xung đột.',cf||b.un.length?'w':'s');
 }
 
-// ---- Áp dụng gợi ý ----
 const snap=()=>JSON.stringify({d:S.draft,o:S.over,t:Object.fromEntries(S.teachers.map(t=>[t.id,{subjects:t.subjects,grades:t.grades,cls:t.cls}]))});
 function diff(a,b){a=JSON.parse(a);b=JSON.parse(b);const p={d:{},o:{},t:{}};
 for(const sec of['d','o'])new Set([...Object.keys(a[sec]),...Object.keys(b[sec])]).forEach(k=>{if(JSON.stringify(a[sec][k])!==JSON.stringify(b[sec][k]))p[sec][k]=a[sec][k]===undefined?null:a[sec][k]});
@@ -189,7 +188,6 @@ function keep(id){
   say('Đã giữ nguyên và trả lời giáo viên.','s');
 }
 
-// ---- Gợi ý xử lý ----
 const free=(t,d,p)=>!T(t)||(effWish(T(t))[d+'_'+(p<4?0:1)]!=='U'&&!S.classes.some(c=>S.draft[c.id+'_'+d+'_'+p]?.t===t));
 function moveSug(k){const[c,d,p]=k.split('_'),x=S.draft[k],L=[];if(x.l)return[{t:`Tiết ${SM[x.s].s} của lớp ${c} là tiết cố định, hãy kiểm tra phân công giáo viên chủ nhiệm.`}];
 for(let d2=0;d2<5;d2++)for(let p2=0;p2<P;p2++){if(d2==d&&p2==p)continue;const k2=c+'_'+d2+'_'+p2,y=S.draft[k2];if(!y||y.l||y.t===x.t||!free(x.t,d2,p2)||!free(y.t,d,p))continue;
@@ -212,7 +210,6 @@ pool.forEach(t=>L.push({t:`Cho ${t.name} dạy thêm khối ${c.g} môn ${SM[a.s
 if(!pool.length)L.push({t:`Chưa giáo viên nào còn đủ giờ dạy môn ${SM[a.s].n}. Hãy cấp tài khoản giáo viên mới.`,nv:1,f:()=>go('gv')})}
 if(!L.length)L.push({t:'Hãy cấp tài khoản giáo viên mới và phân công môn này.',nv:1,f:()=>go('gv')});return L}
 
-// ---- Lưới chọn nguyện vọng & Quy trình Gửi / Duyệt ----
 function wishGrid(t,edit){const fixed=(d,s)=>t.cls&&s===0&&(d===0||d===4);
 return`<div class="ov"><table><tr><th></th>${D.map(d=>`<th>${d}</th>`).join('')}</tr>${[0,1].map(s=>`<tr><th>${s?'Buổi chiều (T5–T7)':'Buổi sáng (T1–T4)'}</th>${D.map((_,d)=>{const w=t.wish[d+'_'+s]||'',f=fixed(d,s);
 return`<td class="c ${f?'F':w}${edit?'':' ro'}" ${edit&&!f?`onclick="cyc(${d},${s})"`:''}>${f?(d?'Sinh hoạt lớp (cố định)':'Chào cờ (cố định)'):w==='P'?'★ Muốn dạy':w==='U'?'✕ Bận':edit?'Bấm để chọn':'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`}
@@ -283,7 +280,6 @@ const wishBadge=t=>{
   return'<span class="mu">Chưa đăng ký</span>';
 };
 
-// ---- Xuất / Nhập file dữ liệu (gửi qua Zalo nếu cần chuyển máy) ----
 function exportData(){
   const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -305,9 +301,10 @@ function importData(inp){
   };
   r.readAsText(f);
 }
-function resetAll(){
-  if(!confirm('Khôi phục toàn bộ dữ liệu về mặc định ban đầu?'))return;
-  S=seed();save();draw();say('Đã khôi phục dữ liệu mặc định.','s');
+function resetAll(silent){
+  if(!silent&&!confirm('Khôi phục toàn bộ dữ liệu về mặc định ban đầu?'))return;
+  localStorage.removeItem('tkb3');
+  S=seed();save();draw();say('Đã khôi phục dữ liệu mặc định. Bạn có thể đăng nhập giaovu / 123.','s');
 }
 
 const pages={
@@ -329,7 +326,7 @@ ${rl()==='A'?`<div class="card"><h3>Sao lưu & chuyển dữ liệu sang máy kh
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
   <button class="sm" onclick="exportData()">⬇️ Xuất file dữ liệu</button>
   <label class="sm" style="border:1px solid var(--bd);border-radius:8px;padding:3px 10px;cursor:pointer;background:var(--cd)">⬆️ Nạp file dữ liệu <input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
-  <button class="sm" onclick="resetAll()">🔄 Khôi phục mặc định</button>
+  <button class="sm" onclick="resetAll(false)">🔄 Khôi phục mặc định</button>
 </div></div>`:''}
 ${rl()==='T'?`<button class="pr" onclick="go('wish')">Đến trang đăng ký & gửi nguyện vọng →</button>`:''}`},
 
@@ -471,12 +468,12 @@ ${S.sub?`<div class="box i">Giáo vụ đã gửi duyệt lúc ${S.sub.at}. Bạ
 function edit(id){const t=id&&T(id);ed=t?{id,name:t.name,u:t.u,p:t.p,cls:t.cls||'',subjects:t.subjects.filter(x=>x!=='CC'&&x!=='SHL'),grades:[...t.grades]}:{id:null,name:'',u:'',p:'123',cls:'',subjects:[],grades:[]};draw()}
 function tg(k,v){const a=ed[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);draw()}
 function saveT(){
-  const nm=ed.name.trim(),u=ed.u.trim();
+  const nm=ed.name.trim(),u=ed.u.trim().toLowerCase();
   if(!nm||!u||!ed.p)return say('Nhập họ tên, tên đăng nhập và mật khẩu.','e');
   if(!ed.subjects.length||!ed.grades.length)return say('Chọn ít nhất 1 môn và 1 khối lớp.','e');
-  if(users().some(x=>x.u===u&&x.id!==ed.id))return say('Tên đăng nhập đã tồn tại.','e');
+  if(users().some(x=>x.u.toLowerCase()===u&&x.id!==ed.id))return say('Tên đăng nhập đã tồn tại.','e');
   const sb=[...ed.subjects];if(sb.includes('HDTN'))sb.push('CC','SHL');
-  const g=[...ed.grades].sort(),o={name:nm,u,p:ed.p,subjects:sb,grades:g,cls:ed.cls||null};
+  const g=[...ed.grades].sort(),o={name:nm,u,p:ed.p.trim(),subjects:sb,grades:g,cls:ed.cls||null};
   if(ed.id){const t=T(ed.id);Object.assign(t,o);t.pref=t.pref.filter(x=>sb.includes(x))}
   else S.teachers.push({id:'N'+Date.now(),wish:{},pref:[],wishStatus:'NONE',wishSentAt:'',wishTeacherNote:'',wishAdminNote:'',approvedWish:{},approvedPref:[],...o});
   ed=null;S.sub=null;save();draw();say('Đã lưu tài khoản và phân công.','s');
@@ -495,7 +492,12 @@ function publish(){const A=stat(S.draft),cf=conflicts(S.draft);if(cf.length||A.p
 S.official=JSON.parse(JSON.stringify(S.draft));S.ver.unshift({name:'v'+(S.ver.length+1)+'.0',at:now(),n:A.placed});S.sub=null;save();draw();say('Đã công bố Thời khóa biểu Chính thức.','s')}
 function go(p){if(!NAV.find(n=>n.id===p).r.includes(rl()))return;page=p;sel=null;ed=null;rejBoxId=null;draw()}
 function asU(id){cu=id?users().find(u=>u.id===id):base;page='home';sel=null;ed=null;view=cu.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
-function doLogin(){const u=users().find(x=>x.u===$('#lu').value.trim()&&x.p===$('#lp').value);if(!u)return say('Sai tên đăng nhập hoặc mật khẩu.','e');base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
+function doLogin(){
+  const uIn=$('#lu').value.trim().toLowerCase(),pIn=$('#lp').value.trim();
+  const u=users().find(x=>x.u.toLowerCase()===uIn&&x.p===pIn);
+  if(!u)return say('Sai tên đăng nhập hoặc mật khẩu.','e');
+  base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw();
+}
 function out(){base=cu=null;draw()}
 
 function draw(){
@@ -504,9 +506,12 @@ function draw(){
     app.innerHTML=`<div class="lg">
       <h2>📅 Thời khóa biểu Tiểu học</h2>
       <div class="card">
-        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" placeholder="Nhập tên đăng nhập">
+        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" placeholder="Nhập tên đăng nhập">
         <label>Mật khẩu</label><input id="lp" type="password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')doLogin()">
-        <button class="pr" onclick="doLogin()">Đăng nhập</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="pr" onclick="doLogin()">Đăng nhập</button>
+          <button class="sm" onclick="resetAll(true)">🔄 Làm mới dữ liệu gốc</button>
+        </div>
         <p class="mu" style="margin-bottom:0;margin-top:10px;font-size:13px">Tài khoản có sẵn (mật khẩu <b>123</b>): <b>hieutruong</b>, <b>giaovu</b>, giáo viên <b>gv01</b> đến <b>gv${('0'+S.teachers.length).slice(-2)}</b>.</p>
       </div>
 
