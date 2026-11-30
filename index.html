@@ -12,8 +12,6 @@ button:disabled{opacity:.45;cursor:not-allowed}button.sm{padding:3px 10px;font-s
 .top{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--cd);border-bottom:1px solid var(--bd);flex-wrap:wrap}.top .rgt{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bar{background:var(--wab);color:var(--wa);padding:8px 16px;border-bottom:1px solid var(--bd)}
 .rb{color:#fff;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
-.sync-pill{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.sync-ok{background:var(--okb);color:var(--ok)}.sync-wa{background:var(--wab);color:var(--wa)}.sync-er{background:var(--erb);color:var(--er)}
 .lay{display:flex;gap:16px;padding:16px;max-width:1200px;margin:auto}nav{width:230px;flex:none;display:flex;flex-direction:column;gap:4px}
 nav a{padding:9px 12px;border-radius:10px;cursor:pointer;background:var(--cd);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}nav a.on{background:var(--pr);color:#fff;border-color:var(--pr);font-weight:600}
 .nb{background:var(--er);color:#fff;border-radius:99px;padding:0 7px;font-size:11px;margin-left:6px}
@@ -28,6 +26,7 @@ ul{margin:0;padding-left:0;list-style:none}li{padding:3px 0}.ok li:before{conten
 .ov{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
 td.c{text-align:center;cursor:pointer;user-select:none;height:54px;min-width:92px}td.P{background:var(--ok);color:#fff;font-weight:600}td.U{background:var(--er);color:#fff;font-weight:600}td.F{background:var(--bd);color:var(--mu);cursor:not-allowed}td.ro{cursor:default}
 .cl{border-radius:8px;padding:4px 6px;color:#1e2433;min-height:44px;font-size:12px}.cl.s{outline:3px solid var(--pr)}.lg{max-width:640px;margin:5vh auto;padding:16px}.lg input{width:100%;margin:4px 0 10px}
+.qbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
 .guide-step{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd)}.guide-step:last-child{border-bottom:0;padding-bottom:0}
 .g-num{width:24px;height:24px;border-radius:50%;background:var(--pr);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
 .fx{position:fixed;bottom:16px;right:16px;padding:10px 16px;border-radius:10px;color:#fff;max-width:360px;z-index:9;box-shadow:0 4px 16px #0004}
@@ -47,7 +46,7 @@ const SM=Object.fromEntries(SUB.map((s,i)=>(s.col=`hsl(${i*26} 75% 84%)`,[s.id,s
 const HR=SUB.filter(s=>s.hr).map(s=>s.id),HX=['CC','SHL','HDTN'];
 const R={
 P:{n:'Hiệu trưởng',c:'#7c3aed',can:['Giám sát toàn bộ: lớp, giáo viên, nguyện vọng, thời khóa biểu','Phê duyệt hoặc trả lại bản Dự thảo do Giáo vụ gửi lên','Công bố Thời khóa biểu Chính thức','Đăng nhập vào bất kỳ tài khoản nào (ô chọn trên thanh đầu trang)'],no:['Trực tiếp xếp lịch hay sửa Dự thảo (việc của Giáo vụ)','Cấp tài khoản, đổi phân công giáo viên (việc của Giáo vụ)']},
-A:{n:'Giáo vụ',c:'#2457d6',can:['Bật đồng bộ đám mây và chia sẻ link dùng chung cho toàn trường','Cấp tài khoản cho giáo viên mới và điền thông tin: môn, khối lớp, chủ nhiệm','Duyệt nguyện vọng của giáo viên gửi lên trước khi chạy AI xếp lịch','Chạy AI xếp lịch, chỉnh Dự thảo, xử lý xung đột theo gợi ý','Gửi Dự thảo lên Hiệu trưởng duyệt'],no:['Công bố Thời khóa biểu Chính thức','Đăng nhập thay người khác']},
+A:{n:'Giáo vụ',c:'#2457d6',can:['Cấp tài khoản cho giáo viên mới và điền thông tin: môn, khối lớp, chủ nhiệm','Duyệt nguyện vọng của giáo viên gửi lên trước khi chạy AI xếp lịch','Chạy AI xếp lịch, chỉnh Dự thảo, xử lý xung đột theo gợi ý','Xem phản hồi của giáo viên về các thay đổi và quyết định giữ hay hoàn tác','Gửi Dự thảo lên Hiệu trưởng duyệt'],no:['Công bố Thời khóa biểu Chính thức','Đăng nhập thay người khác']},
 T:{n:'Giáo viên',c:'#12805c',can:['Xem môn và khối lớp mình được phân công','Chọn buổi muốn dạy ★ hoặc buổi bận ✕ (khi đợt đăng ký đang mở)','Bấm Gửi nguyện vọng cho Giáo vụ duyệt','Nhận thông báo khi lịch của mình bị thay đổi; đồng ý hoặc từ chối kèm lý do','Xem lịch dạy cá nhân đã công bố'],no:['Tự thêm môn hay khối lớp ngoài phân công','Xem hoặc sửa lịch của người khác','Xếp lịch, sửa Dự thảo, công bố']}};
 
 const NAV=[
@@ -68,12 +67,12 @@ function seed(){
   mk=o=>({...o,u:'gv'+('0'+(teachers.length+1)).slice(-2),p:'123',name:nm(),wish:{},pref:[],wishStatus:'NONE',wishSentAt:'',wishTeacherNote:'',wishAdminNote:'',approvedWish:{},approvedPref:[]});
   for(let g=1;g<=5;g++)for(let k=1;k<=2;k++){const id=g+'A'+k;classes.push({id,name:id,g});teachers.push(mk({id:'T'+id,subjects:[...HR],grades:[g],cls:id}))}
   [['TA',2,[3,4,5]],['TIN',1,[3,4,5]],['TD',2,[1,2,3,4,5]],['AN',1,[1,2,3,4,5]],['MT',1,[1,2,3,4,5]]].forEach(([s,n,g])=>{for(let j=0;j<n;j++)teachers.push(mk({id:'B'+s+j,subjects:[s],grades:g,cls:null}))});
-  return{staff:[{id:'HT',u:'hieutruong',p:'123',name:'Hiệu trưởng',role:'P'},{id:'GVU',u:'giaovu',p:'123',name:'Giáo vụ',role:'A'}],classes,teachers,draft:{},official:{},ver:[],open:true,over:{},sub:null,ret:null,chg:[],ban:[],rev:1}
+  return{staff:[{id:'HT',u:'hieutruong',p:'123',name:'Hiệu trưởng',role:'P'},{id:'GVU',u:'giaovu',p:'123',name:'Giáo vụ',role:'A'}],classes,teachers,draft:{},official:{},ver:[],open:true,over:{},sub:null,ret:null,chg:[],ban:[]}
 }
 
 function normState(s){
   if(!s||!s.teachers||!s.classes)return seed();
-  s.chg=s.chg||[];s.ban=s.ban||[];s.over=s.over||{};s.ver=s.ver||[];s.draft=s.draft||{};s.official=s.official||{};s.rev=s.rev||1;
+  s.chg=s.chg||[];s.ban=s.ban||[];s.over=s.over||{};s.ver=s.ver||[];s.draft=s.draft||{};s.official=s.official||{};
   s.teachers.forEach(t=>{
     t.wish=t.wish||{};t.pref=t.pref||[];
     if(!t.wishStatus)t.wishStatus=Object.keys(t.wish).length||t.pref.length?'DIRTY':'NONE';
@@ -83,136 +82,13 @@ function normState(s){
   return s;
 }
 
-// ---- ĐỒNG BỘ ĐÁM MÂY (MỌI THIẾT BỊ DÙNG CHUNG 1 DỮ LIỆU) ----
-let DB_ID=new URLSearchParams(location.search).get('db')||localStorage.getItem('tkb3_db')||'';
-if(DB_ID&&!new URLSearchParams(location.search).get('db')){
-  try{const u=new URL(location.href);u.searchParams.set('db',DB_ID);history.replaceState(null,'',u.toString())}catch(e){}
-}
-let syncStatus=DB_ID?'connecting':'local',syncBusy=false,lastJson='';
-
-async function cloudCreate(data){
-  try{
-    const r1=await fetch('https://json.extendsclass.com/bin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(r1.ok){const j=await r1.json();if(j&&j.id)return'ec:'+j.id}
-  }catch(e){}
-  try{
-    const r2=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    if(r2.ok){
-      const id=r2.headers.get('X-jsonblob')||(r2.headers.get('Location')||'').split('/').pop();
-      if(id)return'jb:'+id;
-    }
-  }catch(e){}
-  throw new Error('Không thể tạo kho đồng bộ đám mây.');
-}
-async function cloudGet(tok){
-  if(tok.startsWith('ec:')){
-    const r=await fetch('https://json.extendsclass.com/bin/'+tok.slice(3),{cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
-  }
-  if(tok.startsWith('jb:')){
-    const r=await fetch('https://jsonblob.com/api/jsonBlob/'+tok.slice(3),{headers:{'Accept':'application/json'},cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
-  }
-  if(tok.startsWith('fb:')){
-    const r=await fetch(decodeURIComponent(tok.slice(3)).replace(/\/+$/,'')+'/tkb3_sync.json',{cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
-  }
-  throw new Error('Mã đồng bộ không hợp lệ');
-}
-async function cloudPut(tok,data){
-  if(tok.startsWith('ec:')){
-    const r=await fetch('https://json.extendsclass.com/bin/'+tok.slice(3),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(!r.ok)throw new Error('HTTP '+r.status);return;
-  }
-  if(tok.startsWith('jb:')){
-    const r=await fetch('https://jsonblob.com/api/jsonBlob/'+tok.slice(3),{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    if(!r.ok)throw new Error('HTTP '+r.status);return;
-  }
-  if(tok.startsWith('fb:')){
-    const r=await fetch(decodeURIComponent(tok.slice(3)).replace(/\/+$/,'')+'/tkb3_sync.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(!r.ok)throw new Error('HTTP '+r.status);return;
-  }
-}
-
 let S;try{S=normState(JSON.parse(localStorage.getItem('tkb3')))}catch(e){S=seed()}
 let base=null,cu=null,page='home',view='DRAFT',sel=null,ed=null,wt=null,tv={m:'C',c:null,t:null},ACT=[],rejBoxId=null;
 const $=s=>document.querySelector(s),T=id=>S.teachers.find(t=>t.id===id),CM=id=>S.classes.find(c=>c.id===id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const saveLocal=()=>{try{localStorage.setItem('tkb3',JSON.stringify(S))}catch(e){}},rl=()=>cu.role,users=()=>[...S.staff,...S.teachers.map(t=>({id:t.id,u:t.u,p:t.p,name:t.name,role:'T'}))];
+const save=()=>{try{localStorage.setItem('tkb3',JSON.stringify(S))}catch(e){}},rl=()=>cu.role,users=()=>[...S.staff,...S.teachers.map(t=>({id:t.id,u:t.u,p:t.p,name:t.name,role:'T'}))];
 const now=()=>new Date().toLocaleString('vi-VN'),unRes=c=>!c.fin&&Object.values(c.resp).includes('REJ'),myPend=()=>S.chg.filter(c=>!c.fin&&c.tids.includes(cu.id)&&c.resp[cu.id]==='P').length;
 const pendWishCount=()=>S.teachers.filter(t=>t.wishStatus==='PENDING').length;
 const apprWishCount=()=>S.teachers.filter(t=>t.wishStatus==='APPROVED').length;
-
-async function syncSave(mutator){
-  if(!DB_ID){
-    if(mutator)mutator(S);
-    S.rev=(S.rev||1)+1;saveLocal();lastJson=JSON.stringify(S);draw();return;
-  }
-  syncBusy=true;syncStatus='saving';draw();
-  try{
-    const remote=await cloudGet(DB_ID);
-    if(remote&&remote.teachers&&remote.classes)S=normState(remote);
-    if(mutator)mutator(S);
-    S.rev=(S.rev||1)+1;
-    saveLocal();lastJson=JSON.stringify(S);
-    await cloudPut(DB_ID,S);
-    syncStatus='ok';
-  }catch(e){
-    if(mutator)mutator(S);
-    saveLocal();syncStatus='err';
-    say('Đang mất kết nối mạng, đã lưu tạm trên máy và sẽ tự đồng bộ lại.','w');
-  }finally{syncBusy=false;draw()}
-}
-
-async function pullNow(silent=false){
-  if(!DB_ID)return;
-  try{
-    const remote=await cloudGet(DB_ID);
-    if(remote&&remote.teachers&&remote.classes){
-      const raw=JSON.stringify(remote);
-      syncStatus='ok';
-      if(raw!==lastJson){
-        S=normState(remote);lastJson=raw;saveLocal();
-        if(cu){const fresh=users().find(x=>x.id===cu.id);if(fresh)cu=fresh;if(base){const fb=users().find(x=>x.id===base.id);if(fb)base=fb}}
-        const tag=document.activeElement?.tagName;
-        if(!silent||(tag!=='INPUT'&&tag!=='SELECT'&&tag!=='TEXTAREA'))draw();
-      }else if(!silent){draw()}
-    }
-    if(!silent)say('Đã đồng bộ dữ liệu mới nhất từ đám mây.','s');
-  }catch(e){
-    syncStatus='err';
-    if(!silent)say('Không tải được dữ liệu đám mây, kiểm tra mạng.','e');else draw();
-  }
-}
-
-async function enableCloud(customFbUrl){
-  syncBusy=true;draw();
-  try{
-    let tok='';
-    if(customFbUrl){
-      const clean=customFbUrl.trim().replace(/\/+$/,'');
-      if(!clean.startsWith('https://'))throw new Error('Link Firebase phải bắt đầu bằng https://');
-      tok='fb:'+encodeURIComponent(clean);
-      await cloudPut(tok,S);
-    }else{
-      tok=await cloudCreate(S);
-    }
-    DB_ID=tok;localStorage.setItem('tkb3_db',DB_ID);
-    const u=new URL(location.href);u.searchParams.set('db',DB_ID);history.replaceState(null,'',u.toString());
-    lastJson=JSON.stringify(S);saveLocal();syncStatus='ok';
-    copyShareLink();
-  }catch(e){
-    say(e.message||'Không bật được đồng bộ đám mây.','e');
-  }finally{syncBusy=false;draw()}
-}
-
-function shareUrl(){
-  const u=new URL(location.href);if(DB_ID)u.searchParams.set('db',DB_ID);return u.toString();
-}
-function copyShareLink(){
-  const link=shareUrl();
-  if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>say('Đã sao chép link dùng chung! Hãy dán gửi vào nhóm Zalo cho Giáo viên và Hiệu trưởng.','s')).catch(()=>say('Hãy sao chép đường link hiển thị trên màn hình để gửi Zalo.','w'));
-  else say('Hãy sao chép đường link hiển thị trên màn hình để gửi Zalo.','w');
-}
 
 function say(m,t){const e=$('#fx');e.innerHTML=`<div class="fx" style="background:${t==='e'?'#b3261e':t==='w'?'#9a5b00':'#146c43'}">${esc(m)}</div>`;clearTimeout(say.h);say.h=setTimeout(()=>e.innerHTML='',4800)}
 const vis=s=>SUB.filter(x=>s.includes(x.id)&&x.id!=='CC'&&x.id!=='SHL'),chips=s=>vis(s).map(x=>`<span class="chip">${x.s}</span>`).join(''),act=f=>{ACT.push(f);return ACT.length-1};
@@ -272,14 +148,12 @@ for(const c in G)for(let d=0;d<5;d++){tot+=cday(c,d);for(let p=0;p<P;p++){const 
 for(let q=0;q<nT;q++)for(let d=0;d<5;d++)tot+=gaps(q,d)*W.gap;if(!best||tot<best.tot)best={tot,G}}
 const sc={};for(const c in best.G)best.G[c].forEach((row,d)=>row.forEach((x,p)=>{if(x)sc[c+'_'+d+'_'+p]={s:x.s,t:x.t,l:x.f?1:0}}));return{sc,un}}
 
-async function runNow(){
+function runNow(){
   if(pendWishCount()>0)return say('Còn nguyện vọng giáo viên chưa duyệt. Hãy duyệt xong trước khi chạy AI.','e');
-  let b,cf;
-  await syncSave(st=>{
-    b=build();cf=conflicts(b.sc).length;st.draft=b.sc;st.sub=null;st.ban=[];
-    st.chg.forEach(c=>{if(!c.fin&&!Object.values(c.resp).includes('REJ'))c.fin='OLD'});
-  });
-  view='DRAFT';
+  const b=build(),cf=conflicts(b.sc).length;
+  S.draft=b.sc;S.sub=null;S.ban=[];
+  S.chg.forEach(c=>{if(!c.fin&&!Object.values(c.resp).includes('REJ'))c.fin='OLD'});
+  save();view='DRAFT';draw();
   say(cf?`AI đã xếp xong, còn ${cf} xung đột. Xem gợi ý bên dưới.`:b.un.length?'AI đã xếp phần có giáo viên. Hãy xử lý mục "Thiếu giáo viên".':'AI đã xếp đủ tất cả các tiết theo nguyện vọng đã duyệt, không xung đột.',cf||b.un.length?'w':'s');
 }
 
@@ -289,42 +163,30 @@ function diff(a,b){a=JSON.parse(a);b=JSON.parse(b);const p={d:{},o:{},t:{}};
 for(const sec of['d','o'])new Set([...Object.keys(a[sec]),...Object.keys(b[sec])]).forEach(k=>{if(JSON.stringify(a[sec][k])!==JSON.stringify(b[sec][k]))p[sec][k]=a[sec][k]===undefined?null:a[sec][k]});
 for(const id in b.t)for(const f in b.t[id])if(JSON.stringify(a.t[id]?.[f])!==JSON.stringify(b.t[id][f])){(p.t[id]=p.t[id]||{})[f]=a.t[id]?a.t[id][f]:null}return p}
 function undo(p){for(const k in p.d){if(p.d[k]===null)delete S.draft[k];else S.draft[k]=p.d[k]}for(const k in p.o){if(p.o[k]===null)delete S.over[k];else S.over[k]=p.o[k]}for(const id in p.t){const t=T(id);if(t)Object.assign(t,p.t[id])}}
-async function applyChg(text,fn){
-  let tids=[];
-  await syncSave(st=>{
-    const a=snap();fn();const p=diff(a,snap()),ids=new Set();
-    for(const k in p.d)[p.d[k],st.draft[k]].forEach(x=>x&&x.t&&ids.add(x.t));
-    for(const k in p.o)[p.o[k],st.over[k]].forEach(x=>x&&ids.add(x));
-    for(const id in p.t)ids.add(id);
-    tids=[...ids].filter(id=>st.teachers.find(x=>x.id===id));
-    st.chg.unshift({id:'C'+Date.now(),at:now(),by:cu.name,text,tids,patch:p,resp:Object.fromEntries(tids.map(t=>[t,'P'])),rs:{},fin:null,reply:''});
-    st.sub=null;
-  });
+function applyChg(text,fn){
+  const a=snap();fn();const p=diff(a,snap()),ids=new Set();
+  for(const k in p.d)[p.d[k],S.draft[k]].forEach(x=>x&&x.t&&ids.add(x.t));
+  for(const k in p.o)[p.o[k],S.over[k]].forEach(x=>x&&ids.add(x));
+  for(const id in p.t)ids.add(id);
+  const tids=[...ids].filter(T);
+  S.chg.unshift({id:'C'+Date.now(),at:now(),by:cu.name,text,tids,patch:p,resp:Object.fromEntries(tids.map(t=>[t,'P'])),rs:{},fin:null,reply:''});
+  S.sub=null;save();draw();
   say(tids.length?`Đã áp dụng và gửi thông báo cho ${tids.length} giáo viên liên quan: ${tids.map(t=>T(t).name).join(', ')}.`:'Đã áp dụng.','s');
 }
-async function tr(id,ok){
-  const r=!ok?$('#rs_'+id).value.trim():'';
-  if(!ok&&!r)return say('Hãy nhập lý do không đồng ý để Giáo vụ xem xét.','e');
-  await syncSave(st=>{
-    const c=st.chg.find(x=>x.id===id),me=cu.id;
-    if(!ok)c.rs[me]=r;
-    c.resp[me]=ok?'OK':'REJ';
-    if(Object.values(c.resp).every(v=>v==='OK'))c.fin='OK';
-  });
-  say(ok?'Đã ghi nhận bạn đồng ý.':'Đã gửi lý do cho Giáo vụ.','s');
+function tr(id,ok){
+  const c=S.chg.find(x=>x.id===id),me=cu.id;
+  if(!ok){const r=$('#rs_'+id).value.trim();if(!r)return say('Hãy nhập lý do không đồng ý để Giáo vụ xem xét.','e');c.rs[me]=r}
+  c.resp[me]=ok?'OK':'REJ';
+  if(Object.values(c.resp).every(v=>v==='OK'))c.fin='OK';
+  save();draw();say(ok?'Đã ghi nhận bạn đồng ý.':'Đã gửi lý do cho Giáo vụ.','s');
 }
-async function acc(id){
-  await syncSave(st=>{
-    const c=st.chg.find(x=>x.id===id);
-    undo(c.patch);c.fin='REVERTED';st.ban.push(c.text);st.sub=null;
-  });
+function acc(id){
+  const c=S.chg.find(x=>x.id===id);
+  undo(c.patch);c.fin='REVERTED';S.ban.push(c.text);S.sub=null;save();
   say('Đã hoàn tác. Hãy chọn phương án khác ở mục Xếp lịch & xung đột.','s');page='run';draw();
 }
-async function keep(id){
-  const rep=$('#gr_'+id).value.trim();
-  await syncSave(st=>{
-    const c=st.chg.find(x=>x.id===id);c.fin='KEPT';c.reply=rep;
-  });
+function keep(id){
+  const c=S.chg.find(x=>x.id===id);c.fin='KEPT';c.reply=$('#gr_'+id).value.trim();save();draw();
   say('Đã giữ nguyên và trả lời giáo viên.','s');
 }
 
@@ -362,66 +224,55 @@ function cyc(d,s){
   const chk=x=>x==='P'&&cnt('P')>=4?'Tối đa 4 buổi ★ để công bằng giữa các giáo viên.':x==='U'&&cnt('U')>=2?'Tối đa 2 buổi báo bận. Trường hợp đặc biệt hãy báo Giáo vụ.':null;
   let nx='',msg='';for(let i=1;i<=3;i++){const x=ord[(ord.indexOf(cur)+i)%3],e=chk(x);if(!e){nx=x;break}msg=msg||e}
   if(msg)say(msg,'w');if(nx)t.wish[k]=nx;else delete t.wish[k];
-  t.wishStatus='DIRTY';saveLocal();draw();
+  t.wishStatus='DIRTY';save();draw();
 }
 function tp(id){
   const t=T(cu.id);if(!S.open)return say('Đợt đăng ký đã khóa. Liên hệ Giáo vụ nếu cần thay đổi.','e');
   const i=t.pref.indexOf(id);i<0?t.pref.push(id):t.pref.splice(i,1);
-  t.wishStatus='DIRTY';saveLocal();draw();
+  t.wishStatus='DIRTY';save();draw();
 }
-async function sendWish(){
+function sendWish(){
   if(!S.open)return say('Đợt đăng ký đã khóa.','e');
-  const note=$('#wnote')?$('#wnote').value.trim():'';
-  await syncSave(st=>{
-    const t=st.teachers.find(x=>x.id===cu.id);
-    const localT=T(cu.id);
-    if(localT){t.wish={...localT.wish};t.pref=[...localT.pref]}
-    t.wishStatus='PENDING';
-    t.wishSentAt=now();
-    t.wishTeacherNote=note;
-    t.wishAdminNote='';
-  });
+  const t=T(cu.id);if(!t)return;
+  t.wishStatus='PENDING';
+  t.wishSentAt=now();
+  t.wishTeacherNote=$('#wnote')?$('#wnote').value.trim():'';
+  t.wishAdminNote='';
+  save();draw();
   say('Đã gửi nguyện vọng cho Giáo vụ! Chờ Giáo vụ phê duyệt trước khi AI xếp lịch.','s');
 }
-async function approveWish(tid){
-  await syncSave(st=>{
-    const t=st.teachers.find(x=>x.id===tid);if(!t)return;
-    t.wishStatus='APPROVED';
-    t.approvedWish=JSON.parse(JSON.stringify(t.wish||{}));
-    t.approvedPref=[...(t.pref||[])];
-    t.wishAdminNote='';
-    st.sub=null;
-  });
-  rejBoxId=null;
-  say('Đã duyệt nguyện vọng của '+T(tid)?.name+'.','s');
+function approveWish(tid){
+  const t=T(tid);if(!t)return;
+  t.wishStatus='APPROVED';
+  t.approvedWish=JSON.parse(JSON.stringify(t.wish||{}));
+  t.approvedPref=[...(t.pref||[])];
+  t.wishAdminNote='';
+  S.sub=null;rejBoxId=null;save();draw();
+  say('Đã duyệt nguyện vọng của '+t.name+'.','s');
 }
-async function approveAllWishes(){
+function approveAllWishes(){
   let n=0;
-  await syncSave(st=>{
-    st.teachers.forEach(t=>{
-      if(t.wishStatus==='PENDING'){
-        t.wishStatus='APPROVED';
-        t.approvedWish=JSON.parse(JSON.stringify(t.wish||{}));
-        t.approvedPref=[...(t.pref||[])];
-        t.wishAdminNote='';
-        n++;
-      }
-    });
-    if(n)st.sub=null;
+  S.teachers.forEach(t=>{
+    if(t.wishStatus==='PENDING'){
+      t.wishStatus='APPROVED';
+      t.approvedWish=JSON.parse(JSON.stringify(t.wish||{}));
+      t.approvedPref=[...(t.pref||[])];
+      t.wishAdminNote='';
+      n++;
+    }
   });
+  if(n)S.sub=null;
+  save();draw();
   say(`Đã duyệt toàn bộ ${n} nguyện vọng đang chờ.`,'s');
 }
-async function rejectWish(tid){
+function rejectWish(tid){
   const reason=$('#wrej_'+tid)?.value.trim()||'';
   if(!reason)return say('Hãy nhập lý do trả lại để giáo viên điều chỉnh.','e');
-  await syncSave(st=>{
-    const t=st.teachers.find(x=>x.id===tid);if(!t)return;
-    t.wishStatus='REJECTED';
-    t.wishAdminNote=reason;
-    st.sub=null;
-  });
-  rejBoxId=null;
-  say('Đã gửi yêu cầu điều chỉnh nguyện vọng cho '+T(tid)?.name+'.','w');
+  const t=T(tid);if(!t)return;
+  t.wishStatus='REJECTED';
+  t.wishAdminNote=reason;
+  S.sub=null;rejBoxId=null;save();draw();
+  say('Đã gửi yêu cầu điều chỉnh nguyện vọng cho '+t.name+'.','w');
 }
 
 const wishBadge=t=>{
@@ -433,24 +284,36 @@ const wishBadge=t=>{
   return'<span class="mu">Chưa đăng ký</span>';
 };
 
-function cloudBanner(){
-  if(DB_ID){
-    return`<div class="card" style="border-color:var(--ok)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div><span class="sync-pill sync-ok">☁ Đang bật Đồng bộ đám mây</span> <span class="mu" style="font-size:12px">Mọi thiết bị mở link bên dưới đều tự động đồng bộ giống nhau.</span></div>
-      <div><button class="sm pr" onclick="copyShareLink()">📋 Copy link gửi Zalo</button> <button class="sm" onclick="pullNow(false)">🔄 Đồng bộ ngay</button></div>
-    </div><input readonly value="${esc(shareUrl())}" onclick="this.select()" style="width:100%;margin-top:8px;font-size:12px;background:var(--bg)"></div>`;
-  }
-  return`<div class="card" style="border-color:var(--wa)"><div class="box w" style="margin-top:0"><b>⚠ Chế độ lưu riêng trên máy này:</b> Nếu chưa bật đồng bộ, điện thoại khác mở link sẽ không thấy tài khoản mới tạo hay nguyện vọng gửi lên.</div>
-    <button class="pr" ${syncBusy?'disabled':''} onclick="enableCloud()">☁ Bật đồng bộ đám mây & Copy link gửi Zalo</button>
-    <details style="margin-top:8px"><summary class="mu" style="cursor:pointer;font-size:12px">Tùy chọn nâng cao: dùng Firebase Realtime Database riêng của trường</summary>
-      <div style="display:flex;gap:6px;margin-top:6px"><input id="fb_url" placeholder="https://ten-du-an-default-rtdb.firebaseio.com" style="flex:1"><button class="sm" onclick="enableCloud($('#fb_url').value)">Kết nối Firebase</button></div>
-    </details></div>`;
+// ---- Xuất / Nhập file dữ liệu (gửi qua Zalo nếu cần chuyển máy) ----
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='du-lieu-tkb-tieuhoc.json';
+  a.click();
+  say('Đã tải file dữ liệu về máy. Bạn có thể gửi file này qua Zalo để nạp sang máy khác.','s');
+}
+function importData(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const parsed=JSON.parse(e.target.result);
+      if(!parsed.teachers||!parsed.classes)throw new Error();
+      S=normState(parsed);save();draw();
+      say('Đã nạp dữ liệu từ file thành công!','s');
+    }catch(err){say('File dữ liệu không hợp lệ.','e')}
+  };
+  r.readAsText(f);
+}
+function resetAll(){
+  if(!confirm('Khôi phục toàn bộ dữ liệu về mặc định ban đầu?'))return;
+  S=seed();save();draw();say('Đã khôi phục dữ liệu mặc định.','s');
 }
 
 const pages={
 home(){const r=R[rl()],A0=assign(),pg=pgroups(),A=stat(S.draft),cf=conflicts(S.draft).length,appr=apprWishCount(),pend=pendWishCount();
 const st=(d,who,t,x)=>`<div class="st"><div class="dot ${d?'d':''}">${d?'✓':'•'}</div><div><span class="tag">${who}</span> <b>${t}</b><div class="mu">${x}</div></div></div>`;let ex='';
-if(rl()==='A')ex+=cloudBanner();
 if(rl()==='A'&&pend>0)ex+=`<div class="box i">Có <b>${pend}</b> giáo viên đã gửi nguyện vọng đang chờ bạn duyệt. <button class="sm pr" onclick="go('wish')">Duyệt ngay</button></div>`;
 if(rl()==='A'&&S.ret)ex+=`<div class="box w">Hiệu trưởng đã trả lại Dự thảo: ${esc(S.ret.note||'(không ghi chú)')}</div>`;
 if(rl()==='A'&&S.chg.some(unRes))ex+=`<div class="box w">Có giáo viên từ chối thay đổi lịch, cần bạn phản hồi. <button class="sm" onclick="go('fb')">Xem ngay</button></div>`;
@@ -463,6 +326,12 @@ ${st(!pg.length,'Giáo vụ','1. Cấp tài khoản và phân công môn, khối
 ${st(appr>0&&pend===0,'Giáo viên → Giáo vụ','2. Giáo viên gửi nguyện vọng & Giáo vụ duyệt',`Đã duyệt: ${appr}/${S.teachers.length} GV · Chờ duyệt: ${pend} GV · Đợt đăng ký ${S.open?'đang mở':'đã khóa'}`)}
 ${st(A.placed>=A.req&&!cf&&!!S.sub,'Giáo vụ','3. AI xếp lịch, xử lý xung đột, gửi duyệt',`${A.placed}/${A.req} tiết đã xếp · ${cf} xung đột · tiết trống lớp ${cgaps(S.draft)}, giáo viên ${tgaps(S.draft)} · ${S.sub?'đã gửi Hiệu trưởng':'chưa gửi duyệt'}`)}
 ${st(S.ver.length>0,'Hiệu trưởng','4. Phê duyệt và công bố',S.ver.length?'Phiên bản hiện hành: '+S.ver[0].name:'Chưa công bố')}</div>
+${rl()==='A'?`<div class="card"><h3>Sao lưu & chuyển dữ liệu sang máy khác</h3><p class="mu" style="margin-top:0">Dữ liệu hiện được lưu trực tiếp trên trình duyệt máy này. Nếu cần chuyển sang máy tính khác, bấm xuất file gửi qua Zalo rồi nạp lại ở máy kia:</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <button class="sm" onclick="exportData()">⬇️ Xuất file dữ liệu</button>
+  <label class="sm" style="border:1px solid var(--bd);border-radius:8px;padding:3px 10px;cursor:pointer;background:var(--cd)">⬆️ Nạp file dữ liệu <input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+  <button class="sm" onclick="resetAll()">🔄 Khôi phục mặc định</button>
+</div></div>`:''}
 ${rl()==='T'?`<button class="pr" onclick="go('wish')">Đến trang đăng ký & gửi nguyện vọng →</button>`:''}`},
 
 gv(){const A=assign(),can=rl()==='A';
@@ -471,7 +340,7 @@ const form=ed?`<div class="card"><h3>${ed.id?'Sửa thông tin tài khoản':'C�
 <b>Môn được dạy</b><p>${SUB.filter(s=>s.id!=='CC'&&s.id!=='SHL').map(s=>`<label style="margin-right:12px;white-space:nowrap"><input type="checkbox" ${ed.subjects.includes(s.id)?'checked':''} onchange="tg('subjects','${s.id}')"> ${s.n}</label>`).join(' ')}</p>
 <b>Khối lớp được dạy</b><p>${[1,2,3,4,5].map(g=>`<label style="margin-right:12px"><input type="checkbox" ${ed.grades.includes(g)?'checked':''} onchange="tg('grades',${g})"> Khối ${g}</label>`).join('')}</p>
 <button class="pr" onclick="saveT()">Lưu</button> <button onclick="ed=null;draw()">Hủy</button> ${ed.id?`<button onclick="delT('${ed.id}')" class="er">Xóa tài khoản</button>`:''}</div>`:'';
-return`<h2>Tài khoản & phân công giảng dạy</h2>${can?'<div class="box i">Giáo viên chỉ đăng ký được những môn và khối lớp mà bạn điền tại đây. Mỗi giáo viên tối đa '+MAXL+' tiết/tuần.'+(DB_ID?' Mọi thay đổi tự động đồng bộ sang máy khác.':'')+'</div>':'<div class="box w">Chế độ giám sát (chỉ xem). Việc cấp tài khoản và phân công do Giáo vụ thực hiện.</div>'}${form}
+return`<h2>Tài khoản & phân công giảng dạy</h2>${can?'<div class="box i">Giáo viên chỉ đăng ký được những môn và khối lớp mà bạn điền tại đây. Mỗi giáo viên tối đa '+MAXL+' tiết/tuần.</div>':'<div class="box w">Chế độ giám sát (chỉ xem). Việc cấp tài khoản và phân công do Giáo vụ thực hiện.</div>'}${form}
 <div class="card ov">${can?'<p><button class="pr" onclick="edit(null)">+ Cấp tài khoản mới</button></p>':''}<table><tr><th>Họ tên</th><th>Đăng nhập</th><th>Vai trò</th><th>Môn được dạy</th><th>Khối</th><th>Tiết/tuần</th>${can?'<th></th>':''}</tr>
 ${S.teachers.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.u)}${can?' / '+esc(t.p):''}</td><td>${t.cls?'GVCN '+t.cls:'GV bộ môn'}</td><td>${chips(t.subjects)}</td><td>${t.grades.join(', ')}</td><td>${A.load[t.id]}</td>${can?`<td><button class="sm" onclick="edit('${t.id}')">Sửa</button></td>`:''}</tr>`).join('')}</table></div>`},
 
@@ -527,7 +396,7 @@ wish(){
   }
 
   return`<h2>Đăng ký nguyện vọng</h2>
-  <div class="box ${S.open?'i':'w'}">Đợt đăng ký: <b>${S.open?'ĐANG MỞ':'ĐÃ KHÓA'}</b> ${isA?`<button class="sm" onclick="syncSave(s=>{s.open=!s.open})">${S.open?'Khóa đợt đăng ký':'Mở lại đợt đăng ký'}</button>`:''}</div>
+  <div class="box ${S.open?'i':'w'}">Đợt đăng ký: <b>${S.open?'ĐANG MỞ':'ĐÃ KHÓA'}</b> ${isA?`<button class="sm" onclick="S.open=!S.open;save();draw()">${S.open?'Khóa đợt đăng ký':'Mở lại đợt đăng ký'}</button>`:''}</div>
   ${adminBoard}
   ${isT?'':`<p>Chi tiết lưới nguyện vọng của: <select onchange="wt=this.value;draw()">${S.teachers.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(x.name)} (${x.cls?'GVCN '+x.cls:'Bộ môn'})</option>`).join('')}</select></p>`}
   <div class="card"><h3>${esc(t.name)}: môn và khối lớp được phân công</h3><p>Môn: ${chips(t.subjects)} &nbsp; Khối: ${t.grades.map(g=>`<span class="chip">${g}</span>`).join('')} ${t.cls?`&nbsp; Chủ nhiệm: <span class="chip">${t.cls}</span>`:''}</p>
@@ -559,7 +428,7 @@ run(){
       ?`<div class="box w"><b>⛔ AI đang tạm khóa:</b> ${aiBlockedReason}
          <div style="margin-top:8px">
            ${pend>0?`<button class="sm pr" onclick="go('wish')">Đến duyệt nguyện vọng ngay →</button> `:''}
-           ${pend===0&&appr>0&&unsub>0&&S.open?`<button class="sm pr" onclick="syncSave(s=>{s.open=false})">Khóa đợt đăng ký để AI chạy ngay</button>`:''}
+           ${pend===0&&appr>0&&unsub>0&&S.open?`<button class="sm pr" onclick="S.open=false;save();draw()">Khóa đợt đăng ký để AI chạy ngay</button>`:''}
          </div></div>`
       :`<div class="box s">✔ Đã duyệt nguyện vọng xong! AI sẵn sàng xếp thời khóa biểu theo nguyện vọng đã duyệt.</div>`}
     <p class="mu">Hệ thống xếp gọn: mỗi lớp học liên tục từ Tiết 1, không có tiết trống giữa buổi; luôn đảm bảo không trùng giáo viên, không xếp vào buổi báo bận đã duyệt; ưu tiên Toán / Tiếng Việt buổi sáng và buổi giáo viên chọn ★.</p>
@@ -602,74 +471,34 @@ ${S.sub?`<div class="box i">Giáo vụ đã gửi duyệt lúc ${S.sub.at}. Bạ
 
 function edit(id){const t=id&&T(id);ed=t?{id,name:t.name,u:t.u,p:t.p,cls:t.cls||'',subjects:t.subjects.filter(x=>x!=='CC'&&x!=='SHL'),grades:[...t.grades]}:{id:null,name:'',u:'',p:'123',cls:'',subjects:[],grades:[]};draw()}
 function tg(k,v){const a=ed[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);draw()}
-async function saveT(){
+function saveT(){
   const nm=ed.name.trim(),u=ed.u.trim();
   if(!nm||!u||!ed.p)return say('Nhập họ tên, tên đăng nhập và mật khẩu.','e');
   if(!ed.subjects.length||!ed.grades.length)return say('Chọn ít nhất 1 môn và 1 khối lớp.','e');
   if(users().some(x=>x.u===u&&x.id!==ed.id))return say('Tên đăng nhập đã tồn tại.','e');
-  const snapEd={...ed,subjects:[...ed.subjects],grades:[...ed.grades]};
-  ed=null;
-  await syncSave(st=>{
-    const sb=[...snapEd.subjects];if(sb.includes('HDTN'))sb.push('CC','SHL');
-    const g=[...snapEd.grades].sort(),o={name:nm,u,p:snapEd.p,subjects:sb,grades:g,cls:snapEd.cls||null};
-    if(snapEd.id){
-      const t=st.teachers.find(x=>x.id===snapEd.id);
-      if(t){Object.assign(t,o);t.pref=t.pref.filter(x=>sb.includes(x))}
-    }else{
-      st.teachers.push({id:'N'+Date.now(),wish:{},pref:[],wishStatus:'NONE',wishSentAt:'',wishTeacherNote:'',wishAdminNote:'',approvedWish:{},approvedPref:[],...o});
-    }
-    st.sub=null;
-  });
-  say('Đã lưu tài khoản và phân công'+(DB_ID?' (đã đồng bộ lên đám mây).':'.'),'s');
+  const sb=[...ed.subjects];if(sb.includes('HDTN'))sb.push('CC','SHL');
+  const g=[...ed.grades].sort(),o={name:nm,u,p:ed.p,subjects:sb,grades:g,cls:ed.cls||null};
+  if(ed.id){const t=T(ed.id);Object.assign(t,o);t.pref=t.pref.filter(x=>sb.includes(x))}
+  else S.teachers.push({id:'N'+Date.now(),wish:{},pref:[],wishStatus:'NONE',wishSentAt:'',wishTeacherNote:'',wishAdminNote:'',approvedWish:{},approvedPref:[],...o});
+  ed=null;S.sub=null;save();draw();say('Đã lưu tài khoản và phân công.','s');
 }
-async function delT(id){
-  ed=null;
-  await syncSave(st=>{st.teachers=st.teachers.filter(t=>t.id!==id);st.sub=null});
-  say('Đã xóa tài khoản. Hãy chạy lại xếp lịch.','w');
-}
-async function addC(){
-  const n=$('#cn').value.replace(/[^0-9A-Za-zÀ-ỹ]/g,'').toUpperCase(),g=+$('#cg').value;
-  if(!n)return say('Nhập tên lớp.','e');if(CM(n))return say('Tên lớp đã tồn tại.','e');
-  await syncSave(st=>{st.classes.push({id:n,name:n,g})});
-  say('Đã thêm lớp '+n+'. Hãy cấp tài khoản GVCN cho lớp này ở mục Tài khoản & phân công.','s');
-}
-async function delC(id){
-  await syncSave(st=>{st.classes=st.classes.filter(c=>c.id!==id);st.teachers.forEach(t=>{if(t.cls===id)t.cls=null})});
-}
-async function pick(c,d,p){
-  const k=c+'_'+d+'_'+p,x=S.draft[k];
-  if(!sel){if(x&&!x.l)sel=k;else say(x?'Tiết cố định, không đổi được.':'Chọn tiết có môn học để đổi.','e');return draw()}
-  if(sel===k){sel=null;return draw()}
-  if(!x||x.l){sel=null;say(x?'Tiết cố định, không đổi được.':'Chỉ đổi chỗ giữa hai tiết có môn để lớp không bị trống tiết.','e');return draw()}
-  const s1=sel;sel=null;
-  await syncSave(st=>{const a=st.draft[s1],b=st.draft[k];if(a&&b){st.draft[s1]=b;st.draft[k]=a;st.sub=null}});
-  const n=conflicts(S.draft).length;
-  say(n?`Đã đổi, Dự thảo đang có ${n} xung đột (xem gợi ý ở mục Xếp lịch & xung đột).`:'Đã đổi tiết, không xung đột.',n?'w':'s');
-}
-async function submitD(){await syncSave(st=>{st.sub={at:now()};st.ret=null});say('Đã gửi Dự thảo lên Hiệu trưởng.','s')}
-async function back(){const note=$('#rn').value.trim();await syncSave(st=>{st.ret={note};st.sub=null});say('Đã trả lại Giáo vụ.','w')}
-async function publish(){
-  const A=stat(S.draft),cf=conflicts(S.draft);
-  if(cf.length||A.placed<A.req)return say('Dự thảo chưa đạt (thiếu tiết hoặc còn xung đột). Hãy trả lại Giáo vụ.','e');
-  if(S.chg.some(unRes))return say('Còn phản hồi giáo viên chưa được Giáo vụ xử lý.','e');
-  await syncSave(st=>{
-    st.official=JSON.parse(JSON.stringify(st.draft));
-    st.ver.unshift({name:'v'+(st.ver.length+1)+'.0',at:now(),n:A.placed});
-    st.sub=null;
-  });
-  say('Đã công bố Thời khóa biểu Chính thức.','s');
-}
+function delT(id){S.teachers=S.teachers.filter(t=>t.id!==id);ed=null;S.sub=null;save();draw();say('Đã xóa tài khoản. Hãy chạy lại xếp lịch.','w')}
+function addC(){const n=$('#cn').value.replace(/[^0-9A-Za-zÀ-ỹ]/g,'').toUpperCase();if(!n)return say('Nhập tên lớp.','e');if(CM(n))return say('Tên lớp đã tồn tại.','e');S.classes.push({id:n,name:n,g:+$('#cg').value});save();draw();say('Đã thêm lớp '+n+'. Hãy cấp tài khoản GVCN cho lớp này ở mục Tài khoản & phân công.','s')}
+function delC(id){S.classes=S.classes.filter(c=>c.id!==id);S.teachers.forEach(t=>{if(t.cls===id)t.cls=null});save();draw()}
+function pick(c,d,p){const k=c+'_'+d+'_'+p,x=S.draft[k];
+if(!sel){if(x&&!x.l)sel=k;else say(x?'Tiết cố định, không đổi được.':'Chọn tiết có môn học để đổi.','e');return draw()}
+if(sel===k){sel=null;return draw()}if(!x||x.l){sel=null;say(x?'Tiết cố định, không đổi được.':'Chỉ đổi chỗ giữa hai tiết có môn để lớp không bị trống tiết.','e');return draw()}
+const a=S.draft[sel];S.draft[sel]=x;S.draft[k]=a;sel=null;S.sub=null;save();
+const n=conflicts(S.draft).length;draw();say(n?`Đã đổi, Dự thảo đang có ${n} xung đột (xem gợi ý ở mục Xếp lịch & xung đột).`:'Đã đổi tiết, không xung đột.',n?'w':'s')}
+function submitD(){S.sub={at:now()};S.ret=null;save();draw();say('Đã gửi Dự thảo lên Hiệu trưởng.','s')}
+function back(){S.ret={note:$('#rn').value.trim()};S.sub=null;save();draw();say('Đã trả lại Giáo vụ.','w')}
+function publish(){const A=stat(S.draft),cf=conflicts(S.draft);if(cf.length||A.placed<A.req)return say('Dự thảo chưa đạt (thiếu tiết hoặc còn xung đột). Hãy trả lại Giáo vụ.','e');if(S.chg.some(unRes))return say('Còn phản hồi giáo viên chưa được Giáo vụ xử lý.','e');
+S.official=JSON.parse(JSON.stringify(S.draft));S.ver.unshift({name:'v'+(S.ver.length+1)+'.0',at:now(),n:A.placed});S.sub=null;save();draw();say('Đã công bố Thời khóa biểu Chính thức.','s')}
 function go(p){if(!NAV.find(n=>n.id===p).r.includes(rl()))return;page=p;sel=null;ed=null;rejBoxId=null;draw()}
 function asU(id){cu=id?users().find(u=>u.id===id):base;page='home';sel=null;ed=null;view=cu.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
+function quickLogin(uName){const u=users().find(x=>x.u===uName);if(!u)return;base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
 function doLogin(){const u=users().find(x=>x.u===$('#lu').value.trim()&&x.p===$('#lp').value);if(!u)return say('Sai tên đăng nhập hoặc mật khẩu.','e');base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
 function out(){base=cu=null;draw()}
-
-function syncBadgeHtml(){
-  if(!DB_ID)return`<span class="sync-pill sync-wa">💾 Lưu cục bộ trên máy</span>`;
-  if(syncStatus==='saving'||syncStatus==='connecting')return`<span class="sync-pill sync-wa">⏳ Đang đồng bộ...</span>`;
-  if(syncStatus==='err')return`<span class="sync-pill sync-er">⚠ Lỗi mạng (đã lưu tạm)</span>`;
-  return`<span class="sync-pill sync-ok">☁ Đã đồng bộ đám mây</span>`;
-}
 
 function draw(){
   ACT=[];const app=$('#app');
@@ -677,26 +506,26 @@ function draw(){
     app.innerHTML=`<div class="lg">
       <h2>📅 Thời khóa biểu Tiểu học</h2>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-          <b>Đăng nhập hệ thống</b>
-          ${syncBadgeHtml()}
+        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" placeholder="giaovu, hieutruong hoặc gv01...">
+        <label>Mật khẩu</label><input id="lp" type="password" value="123" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="pr" onclick="doLogin()">Đăng nhập</button>
+        <div class="qbtn">
+          <span class="mu" style="font-size:12px;width:100%">Hoặc đăng nhập nhanh 1 chạm (mật khẩu mặc định <b>123</b>):</span>
+          <button class="sm pr" onclick="quickLogin('giaovu')">👩‍💼 Giáo vụ</button>
+          <button class="sm" onclick="quickLogin('hieutruong')">🎓 Hiệu trưởng</button>
+          <button class="sm" onclick="quickLogin('gv01')">👨‍🏫 GV01</button>
+          <button class="sm" onclick="quickLogin('gv02')">👩‍🏫 GV02</button>
         </div>
-        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" placeholder="Ví dụ: giaovu, hieutruong, gv01...">
-        <label>Mật khẩu</label><input id="lp" type="password" placeholder="Mặc định: 123" onkeydown="if(event.key==='Enter')doLogin()">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="pr" onclick="doLogin()">Đăng nhập</button>
-          ${DB_ID?`<button class="sm" onclick="pullNow(false)">🔄 Cập nhật dữ liệu mới nhất</button>`:''}
-        </div>
-        <p class="mu" style="margin-bottom:0;margin-top:10px;font-size:13px">Tài khoản mặc định (mật khẩu <b>123</b>): <b>hieutruong</b>, <b>giaovu</b>, giáo viên <b>gv01</b> đến <b>gv${('0'+S.teachers.length).slice(-2)}</b>.</p>
+        <p class="mu" style="margin-bottom:0;margin-top:10px;font-size:13px">Tài khoản có sẵn (mật khẩu <b>123</b>): <b>hieutruong</b>, <b>giaovu</b>, giáo viên <b>gv01</b> đến <b>gv${('0'+S.teachers.length).slice(-2)}</b>.</p>
       </div>
 
       <div class="card">
         <h3>📖 Hướng dẫn vận hành hệ thống</h3>
-        <div class="guide-step"><div class="g-num">1</div><div><b>Kết nối đồng bộ dùng chung (Giáo vụ):</b> Đăng nhập tài khoản <b>giaovu</b> → bấm <b>"☁ Bật đồng bộ đám mây & Copy link gửi Zalo"</b> để lấy đường link chung gửi cho Hiệu trưởng và Giáo viên. Mọi điện thoại/máy tính mở link này sẽ thấy dữ liệu giống hệt nhau.</div></div>
-        <div class="guide-step"><div class="g-num">2</div><div><b>Phân công giảng dạy (Giáo vụ):</b> Vào mục <i>Tài khoản & phân công</i> để kiểm tra lớp chủ nhiệm, môn dạy, khối lớp hoặc cấp thêm tài khoản giáo viên mới.</div></div>
-        <div class="guide-step"><div class="g-num">3</div><div><b>Chọn & Gửi nguyện vọng (Giáo viên):</b> Giáo viên đăng nhập mã được cấp (<b>gv01</b>...), chọn buổi muốn dạy (<b>★</b>), buổi bận (<b>✕</b>), môn mong muốn rồi bấm <b>"📤 Gửi nguyện vọng cho Giáo vụ"</b>.</div></div>
-        <div class="guide-step"><div class="g-num">4</div><div><b>Duyệt nguyện vọng & Chạy AI xếp lịch (Giáo vụ):</b> Giáo vụ vào mục <i>Đăng ký nguyện vọng</i> để bấm <b>Duyệt</b> từng nguyện vọng giáo viên gửi lên. Sau khi duyệt xong, sang mục <i>Xếp lịch & xung đột</i> để kích hoạt <b>AI tự động xếp lịch</b>, xử lý xung đột (nếu có) và gửi lên Hiệu trưởng.</div></div>
-        <div class="guide-step"><div class="g-num">5</div><div><b>Phê duyệt & Công bố (Hiệu trưởng):</b> Hiệu trưởng đăng nhập <b>hieutruong</b>, kiểm tra Bản Dự thảo và bấm <b>Phê duyệt & công bố Chính thức</b> để toàn trường xem lịch dạy.</div></div>
+        <div class="guide-step"><div class="g-num">1</div><div><b>Phân công giảng dạy (Giáo vụ):</b> Đăng nhập <b>giaovu</b> → vào mục <i>Tài khoản & phân công</i> để kiểm tra lớp chủ nhiệm, môn dạy, khối lớp hoặc cấp thêm tài khoản giáo viên mới.</div></div>
+        <div class="guide-step"><div class="g-num">2</div><div><b>Chọn & Gửi nguyện vọng (Giáo viên):</b> Giáo viên đăng nhập mã được cấp (<b>gv01</b>...), vào <i>Đăng ký nguyện vọng</i> chọn buổi muốn dạy (<b>★</b>), buổi bận (<b>✕</b>), môn mong muốn rồi bấm <b>"📤 Gửi nguyện vọng cho Giáo vụ"</b>.</div></div>
+        <div class="guide-step"><div class="g-num">3</div><div><b>Duyệt nguyện vọng (Giáo vụ):</b> Giáo vụ vào mục <i>Đăng ký nguyện vọng</i> xem danh sách giáo viên đã gửi và bấm <b>✔ Duyệt</b> (hoặc <b>↩ Yêu cầu sửa</b>).</div></div>
+        <div class="guide-step"><div class="g-num">4</div><div><b>Chạy AI xếp lịch & xử lý xung đột (Giáo vụ):</b> Sau khi duyệt xong nguyện vọng, vào mục <i>Xếp lịch & xung đột</i> để kích hoạt <b>AI tự động xếp lịch</b>, áp dụng gợi ý xử lý xung đột (nếu có) và gửi lên Hiệu trưởng.</div></div>
+        <div class="guide-step"><div class="g-num">5</div><div><b>Phê duyệt & Công bố (Hiệu trưởng):</b> Hiệu trưởng đăng nhập <b>hieutruong</b>, kiểm tra Bản Dự thảo và bấm <b>Phê duyệt và công bố Chính thức</b> để toàn trường xem lịch dạy.</div></div>
       </div>
     </div>`;
     return;
@@ -705,9 +534,7 @@ function draw(){
   app.innerHTML=`<div class="top">
     <b>📅 TKB Tiểu học</b>
     <span class="rb" style="background:${R[base.role].c}">${R[base.role].n}${base.role==='T'?': '+esc(base.name):''}</span>
-    ${syncBadgeHtml()}
     <div class="rgt">
-      ${DB_ID?`<button class="sm" onclick="pullNow(false)" title="Tải dữ liệu mới nhất">🔄</button>`:''}
       ${base.role==='P'?`<select onchange="asU(this.value)"><option value="">Đăng nhập với tư cách…</option>${users().filter(u=>u.id!==base.id).map(u=>`<option value="${u.id}" ${cu.id===u.id?'selected':''}>${R[u.role].n}: ${esc(u.name)}</option>`).join('')}</select>`:''}
       <button onclick="out()">Đăng xuất</button>
     </div>
@@ -715,14 +542,5 @@ function draw(){
   ${cu!==base?`<div class="bar">Đang thao tác với tư cách <b>${esc(cu.name)}</b> (${R[cu.role].n}), quyền hạn theo đúng tài khoản này. <button class="sm" onclick="asU('')">Quay lại tài khoản Hiệu trưởng</button></div>`:''}
   <div class="lay"><nav>${ns.map(n=>{const b=n.b?n.b():0;return`<a class="${page===n.id?'on':''}" onclick="go('${n.id}')"><span>${n.id==='tkb'&&rl()==='T'?'Lịch dạy của tôi':n.t}</span>${b?`<span class="nb">${b}</span>`:''}</a>`}).join('')}</nav><main>${pages[page]()}</main></div>`;
 }
-
-// Khởi động: nếu link có ?db=... thì tải dữ liệu chung trước khi hiển thị
-(async function init(){
-  draw();
-  if(DB_ID){
-    await pullNow(true);
-    setInterval(()=>{if(!syncBusy&&!document.hidden)pullNow(true)},8000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!syncBusy)pullNow(true)});
-  }
-})();
+draw();
 </script></body></html>
