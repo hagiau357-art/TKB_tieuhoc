@@ -26,7 +26,6 @@ ul{margin:0;padding-left:0;list-style:none}li{padding:3px 0}.ok li:before{conten
 .ov{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
 td.c{text-align:center;cursor:pointer;user-select:none;height:54px;min-width:92px}td.P{background:var(--ok);color:#fff;font-weight:600}td.U{background:var(--er);color:#fff;font-weight:600}td.F{background:var(--bd);color:var(--mu);cursor:not-allowed}td.ro{cursor:default}
 .cl{border-radius:8px;padding:4px 6px;color:#1e2433;min-height:44px;font-size:12px}.cl.s{outline:3px solid var(--pr)}.lg{max-width:640px;margin:5vh auto;padding:16px}.lg input{width:100%;margin:4px 0 10px}
-.qbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
 .guide-step{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd)}.guide-step:last-child{border-bottom:0;padding-bottom:0}
 .g-num{width:24px;height:24px;border-radius:50%;background:var(--pr);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
 .fx{position:fixed;bottom:16px;right:16px;padding:10px 16px;border-radius:10px;color:#fff;max-width:360px;z-index:9;box-shadow:0 4px 16px #0004}
@@ -496,7 +495,6 @@ function publish(){const A=stat(S.draft),cf=conflicts(S.draft);if(cf.length||A.p
 S.official=JSON.parse(JSON.stringify(S.draft));S.ver.unshift({name:'v'+(S.ver.length+1)+'.0',at:now(),n:A.placed});S.sub=null;save();draw();say('Đã công bố Thời khóa biểu Chính thức.','s')}
 function go(p){if(!NAV.find(n=>n.id===p).r.includes(rl()))return;page=p;sel=null;ed=null;rejBoxId=null;draw()}
 function asU(id){cu=id?users().find(u=>u.id===id):base;page='home';sel=null;ed=null;view=cu.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
-function quickLogin(uName){const u=users().find(x=>x.u===uName);if(!u)return;base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
 function doLogin(){const u=users().find(x=>x.u===$('#lu').value.trim()&&x.p===$('#lp').value);if(!u)return say('Sai tên đăng nhập hoặc mật khẩu.','e');base=cu=u;page='home';view=u.role==='T'?'OFFICIAL':'DRAFT';wt=S.teachers[0].id;draw()}
 function out(){base=cu=null;draw()}
 
@@ -506,16 +504,9 @@ function draw(){
     app.innerHTML=`<div class="lg">
       <h2>📅 Thời khóa biểu Tiểu học</h2>
       <div class="card">
-        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" placeholder="giaovu, hieutruong hoặc gv01...">
-        <label>Mật khẩu</label><input id="lp" type="password" value="123" onkeydown="if(event.key==='Enter')doLogin()">
+        <label>Tên đăng nhập</label><input id="lu" autocomplete="username" placeholder="Nhập tên đăng nhập">
+        <label>Mật khẩu</label><input id="lp" type="password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')doLogin()">
         <button class="pr" onclick="doLogin()">Đăng nhập</button>
-        <div class="qbtn">
-          <span class="mu" style="font-size:12px;width:100%">Hoặc đăng nhập nhanh 1 chạm (mật khẩu mặc định <b>123</b>):</span>
-          <button class="sm pr" onclick="quickLogin('giaovu')">👩‍💼 Giáo vụ</button>
-          <button class="sm" onclick="quickLogin('hieutruong')">🎓 Hiệu trưởng</button>
-          <button class="sm" onclick="quickLogin('gv01')">👨‍🏫 GV01</button>
-          <button class="sm" onclick="quickLogin('gv02')">👩‍🏫 GV02</button>
-        </div>
         <p class="mu" style="margin-bottom:0;margin-top:10px;font-size:13px">Tài khoản có sẵn (mật khẩu <b>123</b>): <b>hieutruong</b>, <b>giaovu</b>, giáo viên <b>gv01</b> đến <b>gv${('0'+S.teachers.length).slice(-2)}</b>.</p>
       </div>
 
